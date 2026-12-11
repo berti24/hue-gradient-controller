@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-11
+
+### Security
+
+- Use the patched `meteorjson` library for the Home Assistant test and
+  development environment, with a compatibility shim for dependencies that
+  import `orjson`. The integration's runtime requirements are unchanged.
+
 ## [1.1.0] - 2026-10-22
 
 ### Added
@@ -49,5 +57,6 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Responsive layouts, touch and keyboard editing, and Protect while off.
 - Redacted diagnostics, Home Assistant Repairs, and HACS installation support.
 
+[1.1.1]: https://github.com/berti24/hue-gradient-controller/releases/tag/v1.1.1
 [1.1.0]: https://github.com/berti24/hue-gradient-controller/releases/tag/v1.1.0
 [1.0.0]: https://github.com/berti24/hue-gradient-controller/releases/tag/v1.0.0
