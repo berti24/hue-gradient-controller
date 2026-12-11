@@ -8,26 +8,14 @@ Bring your Hue gradients onto your Home Assistant dashboard. See your light's
 colors at a glance, open a color wheel to shape each stop, and save favorite
 combinations for next time.
 
-## Install with HACS
+## Install the integration from the Home Assistant Marketplace
 
-You can install through HACS even before this repository appears in its default
-catalogue. With [HACS installed](https://www.hacs.xyz/docs/use/), follow its
-[custom repository workflow](https://www.hacs.xyz/docs/faq/custom_repositories/):
+[![Open Philips Hue Gradient Controller in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=berti24&repository=hue-gradient-controller&category=integration)
 
-1. Open **HACS → three-dot menu → Custom repositories**.
-2. Add `https://github.com/berti24/hue-gradient-controller`, select
-   **Integration** as the type, and click **Add**.
-3. Find **Philips Hue Gradient Controller** in HACS and download it.
-4. Restart Home Assistant. Make sure the built-in **Philips Hue** integration
-   already has your bridge and lights configured, then go to
-   **Settings → Devices & services → Add integration → Philips Hue Gradient
-   Controller** and select the bridges you want to control.
-5. Install the dashboard resource using the steps below. HACS downloads the
-   integration and its bundled card; the card still needs a file copy and
-   resource registration.
-
-See the [integration README](../README.md) for supported lights, bridge setup,
-actions and exact gradient snapshots.
+Follow the [integration installation and setup steps](../README.md#installation)
+to install Philips Hue Gradient Controller and select your Hue bridges. The
+Marketplace installs the integration and its bundled card file. To use the card,
+copy and register it separately as described below.
 
 ## Install the dashboard card
 
@@ -36,9 +24,9 @@ require this integration, an available individual native Hue gradient light on
 a selected bridge, valid capacity and supported modes, and the gradient actions.
 Ordinary light power, brightness, RGB and temperature use native light services.
 
-For manual installation, copy `custom_components/hue_gradient_controller` to
-`/config/custom_components/`, restart Home Assistant, and add the integration
-as described above. Then, for either installation method:
+If you are not using the Marketplace, follow the
+[manual integration installation steps](../README.md#manual). Then, for either
+installation method:
 
 1. Copy `custom_components/hue_gradient_controller/www/hue-gradient-light-card.js`
    from the installed integration to `/config/www/hue-gradient-light-card.js`.
@@ -50,15 +38,15 @@ as described above. Then, for either installation method:
    Use the installed release version when updating in the future.
 3. Hard-refresh the browser/companion app frontend. Add a card and search for
    **Hue Gradient Light** or **Hue Gradient Editor**.
-4. For the Bubble design, install **Bubble Card** through HACS and load its
-   resource. Without Bubble the card renders a Tile; its editor explains the
-   missing dependency and keeps the saved design.
+4. For the Bubble design, install **Bubble Card** from the Marketplace and make
+   sure its dashboard resource is loaded. Without Bubble the card renders a
+   Tile; its editor explains the missing dependency and keeps the saved design.
 
 On every update, repeat the file copy, update the resource URL's version query,
-and refresh each client. HACS installs the shipped asset but does not copy it to
-`www` or register the resource. Do not add this Integration repository a second
-time as a HACS Dashboard repository. No CDN, browser_mod, or frontend runtime
-npm dependencies are needed after building.
+and refresh each client. The Marketplace does not copy the bundled card to
+`www` or register its resource. Do not add this integration repository a second
+time as a dashboard repository. No CDN, browser_mod, or frontend runtime npm
+dependencies are needed after building.
 
 For YAML-managed dashboard resources:
 

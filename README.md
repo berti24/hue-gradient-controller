@@ -27,18 +27,23 @@ The integration also adds a [light card](hue-gradient-light-card/README.md) that
 
 ## Installation
 
-### HACS custom repository
+### Home Assistant Marketplace
 
-[![Open this repository in the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=berti24&repository=hue-gradient-controller&category=integration)
+The Marketplace is built into Home Assistant 2026.11 and newer. On older
+supported versions, use the [manual installation steps](#manual).
 
-1. Open HACS.
-2. Add `https://github.com/berti24/hue-gradient-controller` as a custom
-   repository of type **Integration**.
-3. Install **Philips Hue Gradient Controller**.
-4. Restart Home Assistant.
+[![Open Philips Hue Gradient Controller in the Home Assistant Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=berti24&repository=hue-gradient-controller&category=integration)
 
-After restarting, use this shortcut or follow steps 5–6 below to open the
-integration setup flow:
+1. Use the badge above, or open **Settings → Marketplace → Add from link** and
+   enter `https://github.com/berti24/hue-gradient-controller`.
+2. Connect GitHub if prompted. If asked for a repository type, select
+   **Integration**.
+3. Open **Philips Hue Gradient Controller** in the Marketplace and select
+   **Install**.
+4. Restart Home Assistant if prompted. If the integration setup opens after
+   installation, skip to step 6.
+
+If setup does not open automatically, use this shortcut or follow steps 5–6:
 
 [![Add Philips Hue Gradient Controller to Home Assistant.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=hue_gradient_controller)
 
@@ -293,5 +298,5 @@ uv sync --python 3.14.2
 
 Architecture decisions are recorded in [`docs/adr`](docs/adr), and terminology
 is defined in [`docs/glossary.md`](docs/glossary.md). Releases follow Semantic
-Versioning and are recorded in [`CHANGELOG.md`](CHANGELOG.md). HACS displays the
-version from the integration manifest.
+Versioning and are recorded in [`CHANGELOG.md`](CHANGELOG.md). The Marketplace
+displays the version from the integration manifest.
