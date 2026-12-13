@@ -290,6 +290,9 @@ entity: light.living_room_strip
 
 ## Development
 
+Use uv 0.13.4 or newer for the patched TLS trust store. CI pins the uv
+executable independently of the dependency lockfile.
+
 ```bash
 uv sync --python 3.14.2
 .venv/bin/pytest
