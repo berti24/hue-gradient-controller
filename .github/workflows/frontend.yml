@@ -24,6 +24,7 @@ jobs:
           cache-dependency-path: hue-gradient-light-card/package-lock.json
       - uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
         with:
+          version: "0.13.13"
           python-version: "3.14.2"
       - run: npm ci
       - run: npm run check
