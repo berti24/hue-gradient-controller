@@ -1,32 +1,32 @@
 [build-system]
-requires = ["setuptools>=77"]
+requires = ["setuptools>=84.2.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "hue-gradient-controller"
-version = "1.1.2"
+version = "1.1.3"
 description = "Gradient controls for native Philips Hue lights in Home Assistant"
 requires-python = ">=3.14.2"
 
 [dependency-groups]
 dev = [
-  "aiohue==4.8.1",
+  "aiohue==4.9.3",
   "certifi>=2026.10.19",
-  "homeassistant==2026.7.2",
+  "homeassistant==2026.10.4",
   "meteorjson==3.13.0",
   "meteorjson-orjson==0.1.0",
-  "pytest-homeassistant-custom-component==0.13.338",
-  "ruff==0.15.7",
+  "pytest-homeassistant-custom-component==0.13.375",
+  "ruff==0.17.7",
 ]
 
 [tool.uv]
 # The shim provides the orjson import for pinned Home Assistant and its dependencies.
 exclude-dependencies = ["orjson"]
 override-dependencies = [
-  "homeassistant==2026.7.2",
-  "sqlalchemy==2.0.51",
-  # Override Home Assistant 2026.7.2's vulnerable uv pin in the dev graph.
-  "uv==0.13.13",
+  "homeassistant==2026.10.4",
+  "sqlalchemy==2.1.10",
+  # Override Home Assistant 2026.10.4's older uv pin in the dev graph.
+  "uv==0.13.17",
 ]
 
 [tool.pytest.ini_options]

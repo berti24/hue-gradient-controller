@@ -34,7 +34,7 @@ installation method:
    Python integration.
 2. Enable Advanced mode in your profile. Open **Settings → Dashboards →
    three-dot menu → Resources → Add resource**. Enter
-   `/local/hue-gradient-light-card.js?v=1.1.2` and choose **JavaScript module**.
+   `/local/hue-gradient-light-card.js?v=1.1.3` and choose **JavaScript module**.
    Use the installed release version when updating in the future.
 3. Hard-refresh the browser/companion app frontend. Add a card and search for
    **Hue Gradient Light** or **Hue Gradient Editor**.
@@ -53,7 +53,7 @@ For YAML-managed dashboard resources:
 ```yaml
 lovelace:
   resources:
-    - url: /local/hue-gradient-light-card.js?v=1.1.2
+    - url: /local/hue-gradient-light-card.js?v=1.1.3
       type: module
 ```
 
@@ -340,7 +340,7 @@ npm run test:browser
 
 The distributable bundles Lit locally, carries its license comments, and is
 committed under the integration directory. Rebuild after source/version changes.
-The browser fixture uses the frontend matching pinned HA 2026.7.2
+The browser fixture uses the frontend from the supported HA 2026.7 generation
 (`home-assistant-frontend==20260624.5`) and original Bubble v3.4.1/v2.3.4.
 State, service responses, HA context/dialog providers and the classic stack host
 contract are simulated. Tile and Bubble renderer modules are the original

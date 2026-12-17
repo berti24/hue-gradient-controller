@@ -10,7 +10,14 @@
     "test:prepare": "node scripts/prepare-compat.mjs",
     "dev": "node scripts/serve.mjs"
   },
-  "dependencies": { "lit": "3.3.3" },
-  "devDependencies": { "@playwright/test": "1.63.0", "esbuild": "0.28.2" },
-  "engines": { "node": ">=22" }
+  "dependencies": {
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }
