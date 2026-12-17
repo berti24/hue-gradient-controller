@@ -24,7 +24,7 @@ dev = [
 exclude-dependencies = ["orjson"]
 override-dependencies = [
   "homeassistant==2026.10.4",
-  "sqlalchemy==2.1.10",
+  "sqlalchemy==2.0.54",
   # Override Home Assistant 2026.10.4's older uv pin in the dev graph.
   "uv==0.13.17",
 ]
