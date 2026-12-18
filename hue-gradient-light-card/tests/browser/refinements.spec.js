@@ -30,36 +30,23 @@ test("native subtitle picker controls actual Tile and Bubble 2.3.4 text without 
   await form.getByRole("heading",{name:"Content",exact:true}).click();
   const text=card=>card.locator("ha-tile-info,.bubble-state");
   const picker=form.locator("ha-entity-state-content-picker");
-  const add=async name=>{
+  const add=async (name,id)=>{
     await picker.getByRole("button",{name:"add",exact:true}).click();
-    const options=picker.locator("ha-picker-combo-box");
-    // Search first: the native picker only renders a subset of its rows.
-    await options.locator("ha-input-search input").fill(name);
-    const choice=options.getByText(name,{exact:true});
-    try {
-      await choice.click({timeout:5000});
-    } catch (error) {
-      // Report only synthetic picker data, without retaining browser traces.
-      const state=await options.evaluateAll(nodes=>nodes.map(combo=>{
-        const search=combo.shadowRoot?.querySelector("ha-input-search");
-        const list=combo.shadowRoot?.querySelector("lit-virtualizer");
-        const summarize=items=>(items??[]).map(item=>[item.id,item.primary]);
-        return {
-          query:search?.value,
-          listDefined:!!customElements.get("lit-virtualizer"),
-          listHeight:list?.clientHeight,
-          available:summarize(combo.getItems?.()),
-          filtered:summarize(list?.items),
-          rendered:[...(list?.querySelectorAll(".combo-box-row")??[])].map(row=>row.value),
-        };
-      }));
-      throw new Error(`Subtitle picker could not render "${name}": ${JSON.stringify(state)}; page errors: ${JSON.stringify(errors)}`,{cause:error});
-    }
+    const options=picker.locator("ha-picker-combo-box"), search=options.locator("ha-input-search input");
+    await search.fill(id);
+    // Verify the actual attribute is the first result, not a custom entry with
+    // the same text. Select it with HA's native keyboard path; virtual rows
+    // need not be mounted for that path to work.
+    await expect.poll(()=>options.locator("lit-virtualizer").evaluateAll(nodes=>{
+      const first=nodes[0]?.items?.[0];
+      return first ? [first.id,first.primary] : null;
+    }),{message:`Expected "${name}" as the first native picker result`}).toEqual([id,name]);
+    await search.press("Enter");
     await expect(picker.getByRole("button",{name:`Remove ${name}`,exact:true})).toBeVisible();
   };
   const remove=name=>picker.getByRole("button",{name:`Remove ${name}`,exact:true}).click();
-  await add("Color count");
-  await add("Gradient mode");
+  await add("Color count","hgc_color_count");
+  await add("Gradient mode","hgc_gradient_mode");
   for(const card of [cards.first(),cards.last()]){
     await expect(text(card)).toContainText("On");await expect(text(card)).toContainText("70%");
     await expect(text(card)).toContainText("4 colors");await expect(text(card)).toContainText("Blended");
