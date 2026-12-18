@@ -35,7 +35,26 @@ test("native subtitle picker controls actual Tile and Bubble 2.3.4 text without 
     const options=picker.locator("ha-picker-combo-box");
     // Search first: the native picker only renders a subset of its rows.
     await options.locator("ha-input-search input").fill(name);
-    await options.getByText(name,{exact:true}).click();
+    const choice=options.getByText(name,{exact:true});
+    try {
+      await choice.click({timeout:5000});
+    } catch (error) {
+      // Report only synthetic picker data, without retaining browser traces.
+      const state=await options.evaluateAll(nodes=>nodes.map(combo=>{
+        const search=combo.shadowRoot?.querySelector("ha-input-search");
+        const list=combo.shadowRoot?.querySelector("lit-virtualizer");
+        const summarize=items=>(items??[]).map(item=>[item.id,item.primary]);
+        return {
+          query:search?.value,
+          listDefined:!!customElements.get("lit-virtualizer"),
+          listHeight:list?.clientHeight,
+          available:summarize(combo.getItems?.()),
+          filtered:summarize(list?.items),
+          rendered:[...(list?.querySelectorAll(".combo-box-row")??[])].map(row=>row.value),
+        };
+      }));
+      throw new Error(`Subtitle picker could not render "${name}": ${JSON.stringify(state)}; page errors: ${JSON.stringify(errors)}`,{cause:error});
+    }
     await expect(picker.getByRole("button",{name:`Remove ${name}`,exact:true})).toBeVisible();
   };
   const remove=name=>picker.getByRole("button",{name:`Remove ${name}`,exact:true}).click();
