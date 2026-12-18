@@ -5,6 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.4] - 2026-12-18
+
+### Fixed
+
+- Make the dashboard card subtitle browser test select entries through the
+  native Home Assistant picker's search, independent of which rows are rendered.
+  No dashboard or integration behavior changed.
+
 ## [1.1.3] - 2026-12-17
 
 ### Changed
@@ -72,6 +80,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Responsive layouts, touch and keyboard editing, and Protect while off.
 - Redacted diagnostics, Home Assistant Repairs, and HACS installation support.
 
+[1.1.4]: https://github.com/berti24/hue-gradient-controller/releases/tag/v1.1.4
 [1.1.3]: https://github.com/berti24/hue-gradient-controller/releases/tag/v1.1.3
 [1.1.2]: https://github.com/berti24/hue-gradient-controller/releases/tag/v1.1.2
 [1.1.1]: https://github.com/berti24/hue-gradient-controller/releases/tag/v1.1.1

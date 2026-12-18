@@ -30,7 +30,14 @@ test("native subtitle picker controls actual Tile and Bubble 2.3.4 text without 
   await form.getByRole("heading",{name:"Content",exact:true}).click();
   const text=card=>card.locator("ha-tile-info,.bubble-state");
   const picker=form.locator("ha-entity-state-content-picker");
-  const add=async name=>{await picker.getByRole("button",{name:"add",exact:true}).click();await form.getByText(name,{exact:true}).click();};
+  const add=async name=>{
+    await picker.getByRole("button",{name:"add",exact:true}).click();
+    const options=picker.locator("ha-picker-combo-box");
+    // Search first: the native picker only renders a subset of its rows.
+    await options.locator("ha-input-search input").fill(name);
+    await options.getByText(name,{exact:true}).click();
+    await expect(picker.getByRole("button",{name:`Remove ${name}`,exact:true})).toBeVisible();
+  };
   const remove=name=>picker.getByRole("button",{name:`Remove ${name}`,exact:true}).click();
   await add("Color count");
   await add("Gradient mode");
