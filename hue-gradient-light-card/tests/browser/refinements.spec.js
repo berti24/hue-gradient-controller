@@ -30,10 +30,23 @@ test("native subtitle picker controls actual Tile and Bubble 2.3.4 text without 
   await form.getByRole("heading",{name:"Content",exact:true}).click();
   const text=card=>card.locator("ha-tile-info,.bubble-state");
   const picker=form.locator("ha-entity-state-content-picker");
-  const add=async name=>{await picker.getByRole("button",{name:"add",exact:true}).click();await form.getByText(name,{exact:true}).click();};
+  const add=async (name,id)=>{
+    await picker.getByRole("button",{name:"add",exact:true}).click();
+    const options=picker.locator("ha-picker-combo-box"), search=options.locator("ha-input-search input");
+    await search.fill(id);
+    // Verify the actual attribute is the first result, not a custom entry with
+    // the same text. Select it with HA's native keyboard path; virtual rows
+    // need not be mounted for that path to work.
+    await expect.poll(()=>options.locator("lit-virtualizer").evaluateAll(nodes=>{
+      const first=nodes[0]?.items?.[0];
+      return first ? [first.id,first.primary] : null;
+    }),{message:`Expected "${name}" as the first native picker result`}).toEqual([id,name]);
+    await search.press("Enter");
+    await expect(picker.getByRole("button",{name:`Remove ${name}`,exact:true})).toBeVisible();
+  };
   const remove=name=>picker.getByRole("button",{name:`Remove ${name}`,exact:true}).click();
-  await add("Color count");
-  await add("Gradient mode");
+  await add("Color count","hgc_color_count");
+  await add("Gradient mode","hgc_gradient_mode");
   for(const card of [cards.first(),cards.last()]){
     await expect(text(card)).toContainText("On");await expect(text(card)).toContainText("70%");
     await expect(text(card)).toContainText("4 colors");await expect(text(card)).toContainText("Blended");
