@@ -291,7 +291,10 @@ entity: light.living_room_strip
 ## Development
 
 Use uv 0.13.4 or newer for the patched TLS trust store. CI pins the uv
-executable independently of the dependency lockfile.
+executable independently of the dependency lockfile. The primary Python test
+environment uses Home Assistant Core 2026.10.4, the version supported by the
+pytest fixture plugin. CI also runs the current tests against the supported
+Home Assistant 2026.7.2 floor.
 
 ```bash
 uv sync --python 3.14.2
